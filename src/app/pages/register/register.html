@@ -1,0 +1,20 @@
+<div class="register-container">
+  <h2>Register</h2>
+  
+  <input type="text" [(ngModel)]="registerObj.name" placeholder="Full Name" name="name">
+  
+  <input type="email" [(ngModel)]="registerObj.email" placeholder="Email" name="email">
+  
+  <input type="password" 
+         [(ngModel)]="registerObj.password" 
+         placeholder="Password" 
+         name="password" 
+         #pw="ngModel" 
+         minlength="8">
+
+  <div *ngIf="pw.errors?.['minlength']" style="color: red;">
+    Password must be at least 8 characters long.
+  </div>
+
+  <button [disabled]="pw.invalid" (click)="onRegister()">Register</button>
+</div>

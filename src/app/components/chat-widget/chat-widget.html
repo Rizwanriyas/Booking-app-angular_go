@@ -1,0 +1,23 @@
+<div class="chat-container">
+  <div class="chat-window" *ngIf="isOpen">
+    <div class="chat-header">Support Chat</div>
+   <div class="chat-body">
+  <div *ngFor="let m of messages" 
+       [ngClass]="m.isMe ? 'msg sent' : 'msg received'">
+    <div class="bubble shadow-sm">
+      {{ m.content }}
+    </div>
+  </div>
+</div>
+    <div class="chat-footer">
+      <input [(ngModel)]="newMessage" (keyup.enter)="send()" class="form-control form-control-sm" placeholder="Type here...">
+      <button (click)="send()" class="btn btn-primary btn-sm ms-2">Send</button>
+    </div>
+  </div>
+
+  <button class="chat-button" (click)="toggleOpen()">
+    <span *ngIf="isOpen">×</span>
+    <span *ngIf="!isOpen">💬</span>
+    <span class="badge bg-danger ms-1" *ngIf="unreadCount">{{unreadCount}}</span>
+  </button>
+</div>
